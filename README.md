@@ -1,48 +1,47 @@
-# Projeto de Redes Corporativas — Cisco Packet Tracer
+# Cliente TCP para Monitoramento Ambiental
 
-Projeto acadêmico desenvolvido na disciplina **DCA3605 – Redes de Computadores**, da Universidade Federal do Rio Grande do Norte (UFRN).
+Projeto desenvolvido na disciplina **DCA3605 – Redes de Computadores**, da Universidade Federal do Rio Grande do Norte (UFRN).
 
-O objetivo é implementar e validar uma infraestrutura de rede corporativa simulada utilizando o Cisco Packet Tracer, contemplando planejamento de endereçamento IPv4, divisão de sub-redes com VLSM, roteamento dinâmico, serviços de rede e conectividade IPv6.
+## Sobre o projeto
 
-## Tecnologias e conceitos
+O trabalho consiste no desenvolvimento de um cliente TCP em Python para comunicação com um servidor de monitoramento ambiental. O servidor disponibiliza informações de três estações, permitindo que o cliente selecione uma delas e receba continuamente dados de temperatura, umidade relativa do ar e pressão atmosférica.
 
-- Cisco Packet Tracer
-- IPv4 e subnetting com VLSM
-- DHCP
-- DNS
-- NAT
-- OSPFv2
-- IPv6
-- Túnel IPv6 sobre IPv4 (6in4)
-- Configuração de roteadores e redes LAN
-- Testes de conectividade e validação
+A comunicação é realizada por meio de sockets TCP, utilizando um protocolo de aplicação próprio, com mensagens delimitadas por CRLF (`\r\n`).
 
-## Topologia
+## Funcionalidades
 
-O cenário simula uma rede corporativa composta por duas redes locais, representando um escritório e uma fábrica, interligadas por roteadores, além de uma infraestrutura de provedor e uma rede remota que representa o Google.
+- Conexão TCP com o servidor;
+- Consulta das estações disponíveis;
+- Seleção de estação de monitoramento;
+- Recepção contínua de dados;
+- Identificação e organização dos ciclos de medição;
+- Interpretação de temperatura, umidade e pressão atmosférica;
+- Tratamento dos dados recebidos por meio de buffer;
+- Encerramento do monitoramento pelo usuário.
 
-A comunicação IPv4 é realizada por meio do roteamento OSPFv2, enquanto a conectividade IPv6 entre os roteadores Empresa e Google é estabelecida por meio de um túnel 6in4.
+## Tecnologias utilizadas
 
-## Objetivos
+- Python
+- Sockets
+- TCP/IP
+- Wireshark
 
-- Planejar o endereçamento IP da infraestrutura.
-- Implementar sub-redes utilizando VLSM.
-- Configurar interfaces de roteadores.
-- Implementar serviços DHCP e DNS.
-- Configurar NAT para acesso externo.
-- Implementar roteamento dinâmico com OSPFv2.
-- Estabelecer um túnel IPv6 sobre IPv4.
-- Realizar testes de comunicação e validar os serviços implementados.
+## Análise de rede
 
-## Ferramenta
+O projeto também inclui a análise do tráfego TCP com Wireshark, abordando:
 
-Cisco Packet Tracer.
+- Three-way handshake;
+- Transmissão de mensagens entre cliente e servidor;
+- Payload TCP;
+- Números de sequência;
+- Persistência da conexão;
+- Delimitação e organização dos registros recebidos.
 
-## Status
+## Arquivos
 
-Em desenvolvimento — configurações, testes e documentação sendo realizados.
+- `teste_monitoramento.py`: código-fonte do cliente TCP.
+- `Trabalho_Unidade_II_Sockets.pdf`: relatório contendo implementação, atividades realizadas, capturas e análises dos resultados.
 
-## Disciplina
+## Contexto acadêmico
 
-DCA3605 – Redes de Computadores  
-Universidade Federal do Rio Grande do Norte (UFRN).
+Projeto desenvolvido como atividade prática da disciplina DCA3605 – Redes de Computadores, na Universidade Federal do Rio Grande do Norte (UFRN).
